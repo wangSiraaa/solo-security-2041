@@ -1,0 +1,97 @@
+{
+  "name": "branch-local-table-c",
+  "description": "导入的稍不同合成样表：两个插件都只对作者身份反应",
+  "registrations": [
+    {
+      "author_id": "author_a",
+      "public_fp": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "allowed_regions": [
+        "north",
+        "hub"
+      ]
+    },
+    {
+      "author_id": "author_b",
+      "public_fp": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "allowed_regions": [
+        "south"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "S0",
+      "claimed_author": "author_a",
+      "signing_fp": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "content_fp": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workstation_region": "north",
+      "tampered": false
+    },
+    {
+      "sample_id": "S1",
+      "claimed_author": "author_a",
+      "signing_fp": "7777777777777777777777777777777777777777777777777777777777777777",
+      "content_fp": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workstation_region": "north",
+      "tampered": false
+    },
+    {
+      "sample_id": "S2",
+      "claimed_author": "author_a",
+      "signing_fp": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "content_fp": "2222222222222222222222222222222222222222222222222222222222222222",
+      "workstation_region": "north",
+      "tampered": true
+    },
+    {
+      "sample_id": "S3",
+      "claimed_author": "author_a",
+      "signing_fp": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "content_fp": "0000000000000000000000000000000000000000000000000000000000000000",
+      "workstation_region": "west",
+      "tampered": false
+    },
+    {
+      "sample_id": "S4",
+      "claimed_author": "author_a",
+      "signing_fp": "7777777777777777777777777777777777777777777777777777777777777777",
+      "content_fp": "4444444444444444444444444444444444444444444444444444444444444444",
+      "workstation_region": "north",
+      "tampered": true
+    },
+    {
+      "sample_id": "S5",
+      "claimed_author": "author_b",
+      "signing_fp": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "content_fp": "5555555555555555555555555555555555555555555555555555555555555555",
+      "workstation_region": "south",
+      "tampered": false
+    },
+    {
+      "sample_id": "S6",
+      "claimed_author": "author_b",
+      "signing_fp": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "content_fp": "6666666666666666666666666666666666666666666666666666666666666666",
+      "workstation_region": "south",
+      "tampered": false
+    }
+  ],
+  "plugin_responses": {
+    "identity-reader": {
+      "S0": "valid",
+      "S1": "invalid",
+      "S2": "valid",
+      "S3": "valid",
+      "S4": "invalid",
+      "S5": "valid"
+    },
+    "content-guard": {
+      "S0": "valid",
+      "S1": "invalid",
+      "S2": "valid",
+      "S3": "valid",
+      "S4": "invalid",
+      "S5": "valid"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 __pycache__/
 *.db
 *.db-*
+*.next
 packages.json
 inventory.json
+booth_state.json
